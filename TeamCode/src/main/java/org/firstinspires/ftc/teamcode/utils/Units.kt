@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.utils
 
 import kotlin.math.PI
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.measureTime
+import kotlin.times
 
 
 // -------------------- DISTANCE --------------------
@@ -41,6 +43,8 @@ import kotlin.time.Duration.Companion.seconds
         val degrees         : Double get() = rotations * 360.0
         val radians         : Double get() = rotations * 2.0 * PI
 
+        fun toDistance(radius: Distance)    : Distance  { return Distance.fromMeters(this.radians.times(radius.meters)) }
+
         operator fun plus(other: Angle): Angle          = Angle(rotations + other.rotations)
         operator fun minus(other: Angle): Angle         = Angle(rotations - other.rotations)
         operator fun times(factor: Double): Angle       = Angle(rotations * factor)
@@ -69,7 +73,10 @@ import kotlin.time.Duration.Companion.seconds
         operator fun times(factor: Double): LinearVelocity          = LinearVelocity(mps * factor)
         operator fun div(factor: Double): LinearVelocity            = LinearVelocity(mps / factor)
         override fun compareTo(other: LinearVelocity): Int          { return mps.compareTo(other.mps) }
+        fun toAngularVelocity(radius: Distance): AngularVelocity    { return AngularVelocity.fromRadPerSec(this.mps.div(radius.meters)) }
+
     }
+
 
     // -------------------- ANGULAR VELOCITY --------------------
     @JvmInline
@@ -89,6 +96,7 @@ import kotlin.time.Duration.Companion.seconds
         val degPerSec       : Double get() = rotPerSec * 360.0
         val rpm             : Double get() = rotPerSec * 60.0
         val rps             : Double get() = rotPerSec
+        fun toLinearVelocity(radius: Distance): LinearVelocity      { return LinearVelocity.fromMps(this.radPerSec.times(radius.meters)) }
 
         operator fun plus(other: AngularVelocity): AngularVelocity  = AngularVelocity(rotPerSec + other.rotPerSec)
         operator fun minus(other: AngularVelocity): AngularVelocity = AngularVelocity(rotPerSec - other.rotPerSec)

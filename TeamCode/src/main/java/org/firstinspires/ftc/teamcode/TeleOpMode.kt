@@ -18,6 +18,7 @@ open class TeleOpMode(val alliance: Alliance): CommandOpMode() {
 
     override fun run() {
         robot.run()
+        updateTelemetry(telemetry)
     }
 
     override fun end() {
