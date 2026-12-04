@@ -3,30 +3,35 @@ package org.firstinspires.ftc.teamcode.subsystems.arm
 import com.qualcomm.robotcore.hardware.HardwareMap
 import com.seattlesolvers.solverslib.command.Command
 import com.seattlesolvers.solverslib.command.InstantCommand
-import org.firstinspires.ftc.teamcode.subsystems.arm.ArmConstants.Positions.deployed
+import com.seattlesolvers.solverslib.command.SubsystemBase
 import org.firstinspires.ftc.teamcode.subsystems.arm.ArmConstants.Positions.closed
+import org.firstinspires.ftc.teamcode.subsystems.arm.ArmConstants.Positions.deployed
 import org.firstinspires.ftc.teamcode.utils.devices.OpServoEx
 
-class Arm(hardwareMap: HardwareMap) {
+class Arm(hardwareMap: HardwareMap) : SubsystemBase() {
 
-    lateinit var Servo: OpServoEx
+    private val servo: OpServoEx = OpServoEx(
+        hardwareMap,
+        ArmConstants.Identification.armId
+    )
 
     init {
-        Servo = OpServoEx(hardwareMap, ArmConstants.Identification.armId)
-        Servo.applyConfiguration(ArmConstants.Configuration.servoConfig)
+        servo.applyConfiguration(ArmConstants.Configuration.servoConfig)
     }
+
     private fun deploy() {
-        Servo.runToPosition(deployed)
+        servo.runToPosition(deployed)
     }
+
     private fun close() {
-        Servo.runToPosition(closed)
+        servo.runToPosition(closed)
     }
 
-    fun deployCMD() : Command{
-        return InstantCommand({deploy()})
+    fun deployCMD(): Command {
+        return InstantCommand({ deploy() }, this)
     }
 
-    fun closeCMD() : Command{
-        return InstantCommand({close()})
+    fun closeCMD(): Command {
+        return InstantCommand({ close() }, this)
     }
 }

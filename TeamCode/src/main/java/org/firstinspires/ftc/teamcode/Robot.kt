@@ -8,14 +8,17 @@ import com.seattlesolvers.solverslib.command.Command
 import com.seattlesolvers.solverslib.command.InstantCommand
 import com.seattlesolvers.solverslib.gamepad.GamepadEx
 import org.firstinspires.ftc.robotcore.external.Telemetry
+import org.firstinspires.ftc.teamcode.subsystems.arm.Arm
 import org.firstinspires.ftc.teamcode.subsystems.intake.Intake
 import org.firstinspires.ftc.teamcode.subsystems.lid.Lid
 import org.firstinspires.ftc.teamcode.subsystems.tankDrive.TankDrive
 import org.firstinspires.ftc.teamcode.utils.Alliance
 import org.firstinspires.ftc.teamcode.utils.Angle
 import org.firstinspires.ftc.teamcode.utils.TecDroidRobot
+import org.firstinspires.ftc.teamcode.utils.extensions.b
 import org.firstinspires.ftc.teamcode.utils.extensions.onFalse
 import org.firstinspires.ftc.teamcode.utils.extensions.onTrue
+import org.firstinspires.ftc.teamcode.utils.extensions.rightTrigger
 import org.firstinspires.ftc.teamcode.utils.extensions.square
 import org.firstinspires.ftc.teamcode.utils.extensions.triangle
 import org.firstinspires.ftc.teamcode.utils.extensions.x
@@ -31,6 +34,7 @@ class Robot(
 
     lateinit var lid : Lid
     lateinit var intake : Intake
+    lateinit var arm : Arm
 
     lateinit var tankDrive : TankDrive
 
@@ -40,6 +44,7 @@ class Robot(
     override fun subsystemInitialization() {
         lid = Lid(hardwareMap = hardwareMap)
         intake = Intake(hardwareMap = hardwareMap)
+        arm = Arm(hardwareMap = hardwareMap)
         imu = hardwareMap.get(IMU::class.java, "imu")
         val revOrientacion = RevHubOrientationOnRobot(
             RevHubOrientationOnRobot.LogoFacingDirection.BACKWARD,
@@ -60,7 +65,7 @@ class Robot(
     /* Initialize your teleop controller commands here */
     override fun initTeleOp() {
         // Chassis default command
-tankDrive.defaultCommand = tankDrive.driveCMD({controller.leftY}, {controller.rightX})
+        tankDrive.defaultCommand = tankDrive.driveCMD({controller.leftY}, {controller.rightX})
         // Build Commands:
         // controller.button().onTrue(Command)
 
@@ -73,6 +78,10 @@ tankDrive.defaultCommand = tankDrive.driveCMD({controller.leftY}, {controller.ri
 
         controller.square()
             .onTrue(lid.closeCMD())
+
+        controller.b().and(controller.rightTrigger())
+            .onTrue(arm.deployCMD())
+            .onFalse(arm.closeCMD())
     }
 
     /* Initialize your auto commands here, set chassis alliance and starting pose */
@@ -87,7 +96,7 @@ tankDrive.defaultCommand = tankDrive.driveCMD({controller.leftY}, {controller.ri
     }
 
     /**
-     * @return the Pedro's Follower
+    - @return the Pedro's Follower
      */
 
     /* Common method to follow any path */
@@ -99,4 +108,3 @@ tankDrive.defaultCommand = tankDrive.driveCMD({controller.leftY}, {controller.ri
         return InstantCommand()
     }
 }
-
