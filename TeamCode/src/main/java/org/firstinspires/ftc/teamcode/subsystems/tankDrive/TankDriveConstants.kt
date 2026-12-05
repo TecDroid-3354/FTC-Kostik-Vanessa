@@ -18,7 +18,7 @@ object TankDriveConstants {
         @JvmField
         var parkPower = 0.4
         @JvmField
-        var parkSeconds = 1.0
+        var parkSeconds = 2.0
     }
 
     // Usado por TankDrive (TeleOp)
