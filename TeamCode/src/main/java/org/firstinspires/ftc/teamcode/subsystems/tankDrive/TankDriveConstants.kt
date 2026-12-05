@@ -57,6 +57,6 @@ object TankDriveConstants {
 
     object Control {
         const val FORWARD_MULTIPLIER = 3.5
-        const val TURN_MULTIPLIER = -12.0
+        const val TURN_MULTIPLIER = -7.0
     }
 }

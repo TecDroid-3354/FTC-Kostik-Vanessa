@@ -1,14 +1,10 @@
 package org.firstinspires.ftc.teamcode.subsystems.intake
 
-import com.qualcomm.robotcore.hardware.PIDCoefficients
-import com.seattlesolvers.solverslib.controller.wpilibcontroller.SimpleMotorFeedforward
 import com.seattlesolvers.solverslib.hardware.motors.Motor
-import org.firstinspires.ftc.teamcode.utils.AngularVelocity
 
 import org.firstinspires.ftc.teamcode.utils.configurations.OpMotorExConfiguration
 import org.firstinspires.ftc.teamcode.utils.configurations.controlModeConfigurations.PercentageModeConfiguration
 import org.firstinspires.ftc.teamcode.utils.configurations.genericConfigurations.GenericMotorConfiguration
-import org.firstinspires.ftc.teamcode.utils.configurations.controlModeConfigurations.VelocityModeConfiguration
 
 object IntakeConstants {
     object Identification{

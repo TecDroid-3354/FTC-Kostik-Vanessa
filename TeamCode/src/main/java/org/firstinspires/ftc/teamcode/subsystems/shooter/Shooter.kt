@@ -6,7 +6,7 @@ import org.firstinspires.ftc.teamcode.subsystems.states.ShootingStates
 import org.firstinspires.ftc.teamcode.utils.AngularVelocity
 import org.firstinspires.ftc.teamcode.utils.devices.OpMotorEx
 
-class Shooter(hardwareMap: HardwareMap): SubsystemBase() {
+class Shooter(hardwareMap: HardwareMap) : SubsystemBase() {
 
     private val motor = OpMotorEx(hardwareMap, ShooterConstants.Identification.SHOOTER_MOTOR_ID)
 
@@ -17,24 +17,35 @@ class Shooter(hardwareMap: HardwareMap): SubsystemBase() {
     }
 
     override fun periodic() {
-        motor.applyModeConfiguration(ShooterConstants.Configuration.modeConfiguration)
-        //if (targetVelocity.rpm == 0.0) motor.stopMotor() else motor.setVelocity(targetVelocity)
+        if (targetVelocity.rotPerSec == 0.0) {
+            motor.stopMotor()
+        } else {
+            motor.setVelocity(targetVelocity)
+        }
     }
 
-    fun shoot(switch: ShootingStates){
-//        when (switch) {
-//            ShootingStates.CLOSE -> {targetVelocity = AngularVelocity.fromRpm(ShooterConstants.Tunables.shootingCloseRPM)}
-//            ShootingStates.MID -> {targetVelocity = AngularVelocity.fromRpm(ShooterConstants.Tunables.shootingMidRPM)}
-//            ShootingStates.LONG -> {targetVelocity = ShooterConstants.Tunables.shootingLongRPM}
-//        }
-        motor.setPower(1.0)
+    fun shoot(switch: ShootingStates) {
+        setTargetVelocity(rpmFor(switch))
     }
-    fun stopShoot(){
-        motor.setPower(0.0)
-        //targetVelocity = AngularVelocity.fromRpm(0.0)
+
+    fun stopShoot() {
+        targetVelocity = AngularVelocity.fromRpm(0.0)
+        motor.stopMotor()
     }
-    fun shooterRPM(): Double{
-        return motor.getVelocity().get().rpm
+
+    fun shooterRPM(): Double = motor.getVelocity().get().rpm
+
+    fun reverse(switch: ShootingStates) {
+        setTargetVelocity(-rpmFor(switch))
+    }
+
+    private fun setTargetVelocity(rpm: Double) {
+        targetVelocity = AngularVelocity.fromRpm(rpm)
+    }
+
+    private fun rpmFor(switch: ShootingStates): Double = when (switch) {
+        ShootingStates.CLOSE -> ShooterConstants.Tunables.shootingCloseRPM
+        ShootingStates.MID -> ShooterConstants.Tunables.shootingMidRPM
+        ShootingStates.LONG -> ShooterConstants.Tunables.shootingLongRPM
     }
 }
-
