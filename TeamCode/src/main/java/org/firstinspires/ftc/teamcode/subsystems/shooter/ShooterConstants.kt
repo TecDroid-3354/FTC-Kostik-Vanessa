@@ -15,16 +15,16 @@ object ShooterConstants {
     }
 
     object PhysicalCharacteristics {
-        const val GEAR_RATIO = 1.0
+        const val GEAR_RATIO = 1.27 / 1.0
         const val COUNTS_PER_REV = 28.0
     }
 
     @Configurable
     object Tunables {
         @JvmField
-        var velocityCoefficients = PIDCoefficients(2.5, 0.0, 0.0)
+        var velocityCoefficients = PIDCoefficients(5.5, 0.0, 0.0)
         @JvmField
-        var feedforward = SimpleMotorFeedforward(7.0, 0.0, 0.0)
+        var feedforward = SimpleMotorFeedforward(5.0, 0.0, 0.0)
         @JvmField
         var inverted = false
         @JvmField

@@ -11,7 +11,7 @@ class Arm(hardwareMap: HardwareMap) {
         hardwareMap,
         ArmConstants.Identification.armLeftId,
         0.0,
-        180.0
+        120.0
     )
     private val rightServo = ServoEx(
         hardwareMap,
