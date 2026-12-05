@@ -3,11 +3,9 @@ package org.firstinspires.ftc.teamcode.subsystems.superstructure
 import com.qualcomm.robotcore.hardware.HardwareMap
 import com.seattlesolvers.solverslib.command.Command
 import com.seattlesolvers.solverslib.command.InstantCommand
-import com.seattlesolvers.solverslib.command.SequentialCommandGroup
 import com.seattlesolvers.solverslib.command.SubsystemBase
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.firstinspires.ftc.teamcode.subsystems.arm.Arm
-import org.firstinspires.ftc.teamcode.subsystems.arm.ArmConstants
 import org.firstinspires.ftc.teamcode.subsystems.hood.Hood
 import org.firstinspires.ftc.teamcode.subsystems.intake.Intake
 import org.firstinspires.ftc.teamcode.subsystems.shooter.Shooter
@@ -21,8 +19,6 @@ class Superstructure(val hardwareMap: HardwareMap, val telemetry: Telemetry): Su
     lateinit var shooter: Shooter
     lateinit var arm : Arm
 
-    var armAngle = ArmConstants.Positions.closed
-
     init {
         subsystemInitialization()
     }
@@ -33,14 +29,6 @@ class Superstructure(val hardwareMap: HardwareMap, val telemetry: Telemetry): Su
         shooter = Shooter(hardwareMap)
         arm = Arm(hardwareMap)
     }
-    fun change(switch: ShootingStates) {
-        when (switch) {
-            ShootingStates.CLOSE -> {hood.hoodAngle(switch)}
-            ShootingStates.MID -> {hood.hoodAngle(switch)}
-            ShootingStates.LONG -> {hood.hoodAngle(switch)}
-        }
-    }
-
     fun turnOnIntakeCMD() : Command {
         return InstantCommand({intake.turnOnIntake() })
     }
@@ -63,27 +51,23 @@ class Superstructure(val hardwareMap: HardwareMap, val telemetry: Telemetry): Su
         return InstantCommand({hood.angleZero()})
     }
 
-    fun setArmZeroCMD(): Command {
-        return InstantCommand({arm.angleZero()})
+    fun setArmClosedCMD(): Command {
+        return arm.closeCMD()
     }
 
-    fun adjustHoodCMD(switch: ShootingStates) : Command {
-        return SequentialCommandGroup(
-            InstantCommand({change(switch)}),
-            hood.hoodAngleCMD(shootingState)
-        )
+    fun adjustHoodCMD(switch: ShootingStates): Command {
+        return InstantCommand({
+            shootingState = switch
+            hood.hoodAngle(switch)
+        })
     }
 
     fun shootSequenceCMD(): Command{
         return shootCMD(shootingState)
 
     }
-    fun toggleArmCMD(): Command{
-        if (armAngle < ArmConstants.Positions.closed){
-            return InstantCommand({arm.deployCMD()})
-        } else {
-            return InstantCommand({arm.closeCMD()})
-        }
+    fun toggleArmCMD(): Command {
+        return arm.toggleCMD()
     }
 
     fun currentSwitch(): String{

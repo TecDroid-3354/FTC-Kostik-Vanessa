@@ -4,46 +4,59 @@ import com.qualcomm.robotcore.hardware.HardwareMap
 import com.seattlesolvers.solverslib.command.Command
 import com.seattlesolvers.solverslib.command.InstantCommand
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx
-import org.firstinspires.ftc.teamcode.subsystems.arm.ArmConstants.Positions.deployed
-import org.firstinspires.ftc.teamcode.subsystems.arm.ArmConstants.Positions.closed
 
 class Arm(hardwareMap: HardwareMap) {
 
-    var leftServo: ServoEx = ServoEx(hardwareMap, ArmConstants.Identification.armLeftId, 0.0, 20.0)
-    var rightServo: ServoEx = ServoEx(hardwareMap, ArmConstants.Identification.armRightId, 0.0,20.0)
+    private val leftServo = ServoEx(
+        hardwareMap,
+        ArmConstants.Identification.armLeftId,
+        0.0,
+        180.0
+    )
+    private val rightServo = ServoEx(
+        hardwareMap,
+        ArmConstants.Identification.armRightId,
+        0.0,
+        180.0
+    )
+
+    private var isOpen = false
 
     init {
         leftServo.setInverted(ArmConstants.Configuration.inverted)
-            .setCachingTolerance(ArmConstants.Configuration.PositionLimits.degrees)
         rightServo.setInverted(ArmConstants.Configuration.inverted)
-            .setCachingTolerance(ArmConstants.Configuration.PositionLimits.degrees)
+        close()
     }
 
-    private fun deploy() {
-        leftServo.set(ArmConstants.Positions.deployed.degrees)
-        rightServo.set(ArmConstants.Positions.deployed.degrees)
+    private fun open() {
+        val angle = ArmConstants.Positions.open.degrees
+        leftServo.set(angle)
+        rightServo.set(angle)
+        isOpen = true
     }
 
     private fun close() {
-        leftServo.set(ArmConstants.Positions.closed.degrees)
-        rightServo.set(ArmConstants.Positions.closed.degrees)
+        val angle = ArmConstants.Positions.closed.degrees
+        leftServo.set(angle)
+        rightServo.set(angle)
+        isOpen = false
     }
 
     fun currentArmAngle(): Double {
-        return leftServo.rawPosition
-        return rightServo.rawPosition
+        return if (isOpen) {
+            ArmConstants.Positions.open.degrees
+        } else {
+            ArmConstants.Positions.closed.degrees
+        }
     }
 
-    fun deployCMD(): Command {
-        return InstantCommand({ deploy() })
+    fun toggleCMD(): Command {
+        return InstantCommand({
+            if (isOpen) close() else open()
+        })
     }
 
     fun closeCMD(): Command {
         return InstantCommand({ close() })
-    }
-
-    fun angleZero() {
-        leftServo.set(0.0)
-        rightServo.set(0.0)
     }
 }

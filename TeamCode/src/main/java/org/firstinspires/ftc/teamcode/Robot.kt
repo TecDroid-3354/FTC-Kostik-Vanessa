@@ -6,13 +6,16 @@ import com.seattlesolvers.solverslib.command.SequentialCommandGroup
 import com.seattlesolvers.solverslib.command.WaitCommand
 import com.seattlesolvers.solverslib.gamepad.GamepadEx
 import org.firstinspires.ftc.robotcore.external.Telemetry
-import org.firstinspires.ftc.teamcode.subsystems.hood.Hood
+import org.firstinspires.ftc.teamcode.subsystems.states.ShootingStates
 import org.firstinspires.ftc.teamcode.subsystems.superstructure.Superstructure
 import org.firstinspires.ftc.teamcode.subsystems.tankDrive.TankDrive
 import org.firstinspires.ftc.teamcode.subsystems.tankDrive.TankDriveConstants
 import org.firstinspires.ftc.teamcode.utils.Alliance
 import org.firstinspires.ftc.teamcode.utils.TecDroidRobot
 import org.firstinspires.ftc.teamcode.utils.extensions.b
+import org.firstinspires.ftc.teamcode.utils.extensions.dpadDown
+import org.firstinspires.ftc.teamcode.utils.extensions.dpadRight
+import org.firstinspires.ftc.teamcode.utils.extensions.dpadUp
 import org.firstinspires.ftc.teamcode.utils.extensions.leftBumper
 import org.firstinspires.ftc.teamcode.utils.extensions.leftTrigger
 import org.firstinspires.ftc.teamcode.utils.extensions.onFalse
@@ -31,7 +34,6 @@ class Robot(
     /* Subsystems */
     lateinit var chassis: TankDrive
     lateinit var superstructure: Superstructure
-    lateinit var hood: Hood
 
     init {
         subsystemInitialization()
@@ -40,7 +42,6 @@ class Robot(
     override fun subsystemInitialization() {
         chassis = TankDrive(hardwareMap, controller)
         superstructure = Superstructure(hardwareMap, telemetry)
-        hood = Hood(hardwareMap)
     }
 
     override fun initTeleOp() {
@@ -75,9 +76,19 @@ class Robot(
             .onTrue(
                 SequentialCommandGroup(
                     superstructure.setHoodZeroCMD(),
-                    superstructure.setArmZeroCMD()
+                    superstructure.setArmClosedCMD()
                 )
             )
+
+        // --- Hood ---
+        controller.dpadUp()
+            .onTrue(superstructure.adjustHoodCMD(ShootingStates.CLOSE))
+
+        controller.dpadRight()
+            .onTrue(superstructure.adjustHoodCMD(ShootingStates.MID))
+
+        controller.dpadDown()
+            .onTrue(superstructure.adjustHoodCMD(ShootingStates.LONG))
     }
 
     override fun initAuto() {
@@ -98,7 +109,8 @@ class Robot(
     override fun printTelemetry() {
         telemetry.addData("leftY", controller.leftY * TankDriveConstants.Control.FORWARD_MULTIPLIER)
         telemetry.addData("rightX", controller.rightX * TankDriveConstants.Control.TURN_MULTIPLIER)
-        telemetry.addData("servoAngle", hood.currentHoodAngle())
+        telemetry.addData("servoAngle", superstructure.hood.currentHoodAngle())
+        telemetry.addData("armTargetAngle", superstructure.arm.currentArmAngle())
         telemetry.addData("switch", superstructure.currentSwitch())
         telemetry.addData("RPM", superstructure.shooterRPM())
     }
