@@ -230,7 +230,7 @@ class TankDrive(
         leftMotor.applyModeConfiguration(
             MotorVelocityModeConfiguration()
                 .withVelocityCoefficients(TankDriveConstants.Tunables.leftDriveCoefficients)
-                .withFeedforwardCoefficients(TankDriveConstants.Tunables.rightDriveFeedForward)
+                .withFeedforwardCoefficients(TankDriveConstants.Tunables.leftDriveFeedForward)
         )
 
         ramseteController = RamseteController(TankDriveConstants.Autonomous.b, TankDriveConstants.Autonomous.zeta)

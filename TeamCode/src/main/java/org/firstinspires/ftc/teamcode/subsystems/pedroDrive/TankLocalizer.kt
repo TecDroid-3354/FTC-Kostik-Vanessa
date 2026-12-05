@@ -30,6 +30,7 @@ class TankLocalizer(
     private var motionState = MotionState.zero()
 
     init {
+        require(inchesPerTick > 0.0) { "Set TankDriveConstants.PhysicalCharacteristics.WHEEL_RADIUS to the real wheel radius" }
         reset()
     }
 

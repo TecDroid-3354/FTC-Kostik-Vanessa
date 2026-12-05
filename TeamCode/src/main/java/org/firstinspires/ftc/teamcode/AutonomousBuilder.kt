@@ -22,12 +22,8 @@ open class AutonomousBuilder(private val alliance: Alliance): CommandOpMode() {
         robot.initAuto(paths.start)
 
         autonomousCommand = SequentialCommandGroup(
-            *paths.segments.flatMap {
-                listOf(robot.turnToCMD(it.heading), robot.followPathCMD(it.path, false, 1.0))
-            }.toTypedArray()
+            robot.followPathCMD(paths.toPark, false, MAX_POWER)
         )
-
-        waitForStart()
 
         autonomousCommand.schedule()
     }
@@ -42,5 +38,9 @@ open class AutonomousBuilder(private val alliance: Alliance): CommandOpMode() {
 
     override fun end() {
         robot.onEnd()
+    }
+
+    companion object {
+        const val MAX_POWER = 0.7
     }
 }

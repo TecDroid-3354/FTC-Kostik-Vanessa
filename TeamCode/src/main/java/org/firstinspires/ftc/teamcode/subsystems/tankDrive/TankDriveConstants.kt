@@ -56,7 +56,11 @@ object TankDriveConstants {
                 .withTicksPerRev(PhysicalCharacteristics.COUNTS_PER_REV)
 
         private val leftMotorGenericConfiguration: GenericMotorConfiguration =
-            rightMotorGenericConfiguration.withInverted(Tunables.leftMotorInverted)
+            GenericMotorConfiguration()
+                .withInverted(Tunables.leftMotorInverted)
+                .withGearRatio(PhysicalCharacteristics.GEAR_RATIO)
+                .withZeroPowerBehavior(zeroPowerBehavior)
+                .withTicksPerRev(PhysicalCharacteristics.COUNTS_PER_REV)
 
         private val rightMotorModeConfiguration: MotorVelocityModeConfiguration =
             MotorVelocityModeConfiguration()
