@@ -17,7 +17,7 @@ class Intake(hardwareMap: HardwareMap, val telemetry: Telemetry) {
     }
 
     fun turnOnIntake(){
-        motor.setPower(1.0) }
+        motor.setPower(0.7) }
 
     fun turnOuttake(){
         motor.setPower(-1.0)

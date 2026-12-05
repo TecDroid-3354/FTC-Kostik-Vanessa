@@ -130,6 +130,8 @@ class OpMotorEx(hardwareMap: HardwareMap, motorId: String) {
         trapezoidalController.setTargetAngle(targetAngle)
     }
 
+
+
     /**
      * Stops the motor by calling its set method and assigning a new value of 0.0. When stopping a motor do not
      * call the built-in [com.seattlesolvers.solverslib.hardware.motors.Motor.stopMotor] as it interferes with the velocity

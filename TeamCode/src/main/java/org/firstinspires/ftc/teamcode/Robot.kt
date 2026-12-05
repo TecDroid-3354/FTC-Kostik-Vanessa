@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.utils.extensions.leftBumper
 import org.firstinspires.ftc.teamcode.utils.extensions.leftTrigger
 import org.firstinspires.ftc.teamcode.utils.extensions.onFalse
 import org.firstinspires.ftc.teamcode.utils.extensions.onTrue
+import org.firstinspires.ftc.teamcode.utils.extensions.rightBumper
 import org.firstinspires.ftc.teamcode.utils.extensions.rightTrigger
 import org.firstinspires.ftc.teamcode.utils.extensions.start
 import org.firstinspires.ftc.teamcode.utils.extensions.whileTrue
@@ -60,7 +61,7 @@ class Robot(
             .onTrue(superstructure.turnOuttakeCMD())
             .onFalse(superstructure.turnOffIntakeCMD())
 
-        controller.a()
+        controller.rightBumper()
             .onTrue(superstructure.adjustHoodCMD(superstructure.shootingState))
 
         controller.b()
@@ -86,5 +87,6 @@ class Robot(
         telemetry.addData("rightX", controller.rightX * TankDriveConstants.Control.TURN_MULTIPLIER)
         telemetry.addData("servoAngle", hood.currentHoodAngle())
         telemetry.addData("switch", superstructure.currentSwitch())
+        telemetry.addData("RPM",superstructure.shooterRPM())
     }
 }

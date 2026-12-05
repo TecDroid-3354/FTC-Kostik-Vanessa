@@ -81,7 +81,7 @@ class Superstructure(val hardwareMap: HardwareMap, val telemetry: Telemetry): Su
         return SequentialCommandGroup(
             shootCMD(shootingState),
             WaitCommand(2000),
-            turnOnIntakeCMD()
+            InstantCommand({intake.turnOnIntake()})
         )
     }
     fun stopSequenceCMD(): Command{
@@ -101,5 +101,8 @@ class Superstructure(val hardwareMap: HardwareMap, val telemetry: Telemetry): Su
 
     fun currentSwitch(): String{
         return shootingState.name
+    }
+    fun shooterRPM(): Double{
+        return shooter.shooterRPM()
     }
 }
