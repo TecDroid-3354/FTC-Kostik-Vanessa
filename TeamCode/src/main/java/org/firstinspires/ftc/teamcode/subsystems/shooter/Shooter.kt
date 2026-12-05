@@ -18,19 +18,23 @@ class Shooter(hardwareMap: HardwareMap): SubsystemBase() {
 
     override fun periodic() {
         motor.applyModeConfiguration(ShooterConstants.Configuration.modeConfiguration)
-        if (targetVelocity.rpm == 0.0) motor.stopMotor() else motor.setVelocity(targetVelocity)
+        //if (targetVelocity.rpm == 0.0) motor.stopMotor() else motor.setVelocity(targetVelocity)
     }
 
     fun shoot(switch: ShootingStates){
-        when (switch) {
-            ShootingStates.CLOSE -> {targetVelocity = AngularVelocity.fromRpm(ShooterConstants.Tunables.shootingCloseRPM)}
-            ShootingStates.MID -> {targetVelocity = AngularVelocity.fromRpm(ShooterConstants.Tunables.shootingMidRPM)}
-            ShootingStates.LONG -> {targetVelocity = AngularVelocity.fromRpm(ShooterConstants.Tunables.shootingLongRPM)}
-        }
+//        when (switch) {
+//            ShootingStates.CLOSE -> {targetVelocity = AngularVelocity.fromRpm(ShooterConstants.Tunables.shootingCloseRPM)}
+//            ShootingStates.MID -> {targetVelocity = AngularVelocity.fromRpm(ShooterConstants.Tunables.shootingMidRPM)}
+//            ShootingStates.LONG -> {targetVelocity = ShooterConstants.Tunables.shootingLongRPM}
+//        }
+        motor.setPower(1.0)
     }
-
     fun stopShoot(){
-        targetVelocity = AngularVelocity.fromRpm(0.0)
+        motor.setPower(0.0)
+        //targetVelocity = AngularVelocity.fromRpm(0.0)
+    }
+    fun shooterRPM(): Double{
+        return motor.getVelocity().get().rpm
     }
 }
 
