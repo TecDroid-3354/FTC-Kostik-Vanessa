@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.subsystems.tankDrive
 
 import com.bylazar.configurables.annotations.Configurable
 import com.seattlesolvers.solverslib.hardware.motors.Motor
-import org.firstinspires.ftc.teamcode.utils.Distance
 import org.firstinspires.ftc.teamcode.utils.configurations.OpMotorExConfiguration
 import org.firstinspires.ftc.teamcode.utils.configurations.genericConfigurations.GenericMotorConfiguration
 import org.firstinspires.ftc.teamcode.utils.configurations.motorControlModeConfiguration.MotorPercentageModeConfiguration
@@ -14,19 +13,12 @@ object TankDriveConstants {
         const val LEFT_MOTOR_ID = "leftMotor"
     }
 
-    object PhysicalCharacteristics {
-        const val GEAR_RATIO = 1.0
-        const val COUNTS_PER_REV = 28.0
-        val WHEEL_RADIUS = Distance.fromInches(0.0)
-    }
-
-    // Usado por PedroDrive (autónomo)
     @Configurable
-    object Tunables {
+    object Autonomous {
         @JvmField
-        var leftMotorInverted = true
+        var parkPower = 0.4
         @JvmField
-        var rightMotorInverted = false
+        var parkSeconds = 1.0
     }
 
     // Usado por TankDrive (TeleOp)

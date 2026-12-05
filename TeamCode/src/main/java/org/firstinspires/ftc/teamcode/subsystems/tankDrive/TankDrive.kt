@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap
 import com.seattlesolvers.solverslib.command.Command
 import com.seattlesolvers.solverslib.command.InstantCommand
 import com.seattlesolvers.solverslib.command.RunCommand
+import com.seattlesolvers.solverslib.command.SequentialCommandGroup
 import com.seattlesolvers.solverslib.command.SubsystemBase
 import com.seattlesolvers.solverslib.gamepad.GamepadEx
 import org.firstinspires.ftc.teamcode.utils.AngularVelocity
@@ -38,5 +39,17 @@ class TankDrive(hardwareMap: HardwareMap, val controller: GamepadEx): SubsystemB
 
     fun driveCMD(): Command{
         return RunCommand({drive()}, this)
+    }
+
+    private fun driveForward(power: Double) {
+        leftMotor.setPower(-power)
+        rightMotor.setPower(power)
+    }
+
+    fun driveForwardCMD(power: Double, seconds: Double): Command {
+        return SequentialCommandGroup(
+            RunCommand({ driveForward(power) }, this).withTimeout((seconds * 1000).toLong()),
+            InstantCommand({ driveForward(0.0) }, this)
+        )
     }
 }
