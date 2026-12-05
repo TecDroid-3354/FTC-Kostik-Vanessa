@@ -7,17 +7,24 @@ import com.seattlesolvers.solverslib.command.SequentialCommandGroup
 import com.seattlesolvers.solverslib.command.SubsystemBase
 import com.seattlesolvers.solverslib.command.WaitCommand
 import org.firstinspires.ftc.robotcore.external.Telemetry
+import org.firstinspires.ftc.teamcode.subsystems.arm.Arm
+import org.firstinspires.ftc.teamcode.subsystems.arm.ArmConstants
 import org.firstinspires.ftc.teamcode.subsystems.hood.Hood
 import org.firstinspires.ftc.teamcode.subsystems.intake.Intake
 import org.firstinspires.ftc.teamcode.subsystems.shooter.Shooter
-import org.firstinspires.ftc.teamcode.subsystems.states.ShootingState
 import org.firstinspires.ftc.teamcode.subsystems.states.ShootingStates
+import org.firstinspires.ftc.teamcode.utils.Angle
+import kotlin.time.Instant
 
 class Superstructure(val hardwareMap: HardwareMap, val telemetry: Telemetry): SubsystemBase() {
 
+    var shootingState = ShootingStates.LONG
     lateinit var hood: Hood
     lateinit var intake: Intake
     lateinit var shooter: Shooter
+    lateinit var arm : Arm
+
+    var armAngle = ArmConstants.Positions.closed
 
     init {
         subsystemInitialization()
@@ -27,6 +34,7 @@ class Superstructure(val hardwareMap: HardwareMap, val telemetry: Telemetry): Su
         hood = Hood(hardwareMap)
         intake = Intake(hardwareMap, telemetry)
         shooter = Shooter(hardwareMap)
+        arm = Arm(hardwareMap)
     }
     fun change(switch: ShootingStates) {
         when (switch) {
@@ -58,16 +66,20 @@ class Superstructure(val hardwareMap: HardwareMap, val telemetry: Telemetry): Su
         return InstantCommand({hood.angleZero()})
     }
 
+    fun setArmZeroCMD(): Command {
+        return InstantCommand({arm.angleZero()})
+    }
+
     fun adjustHoodCMD(switch: ShootingStates) : Command {
         return SequentialCommandGroup(
             InstantCommand({change(switch)}),
-            hood.hoodAngleCMD(ShootingState)
+            hood.hoodAngleCMD(shootingState)
         )
     }
 
     fun shootSequenceCMD(): Command{
         return SequentialCommandGroup(
-            shootCMD(ShootingState),
+            shootCMD(shootingState),
             WaitCommand(2000),
             turnOnIntakeCMD()
         )
@@ -77,5 +89,17 @@ class Superstructure(val hardwareMap: HardwareMap, val telemetry: Telemetry): Su
             stopCMD(),
             turnOffIntakeCMD()
         )
+    }
+
+    fun toggleArmCMD(): Command{
+        if (armAngle < ArmConstants.Positions.closed){
+            return InstantCommand({arm.deployCMD()})
+        } else {
+            return InstantCommand({arm.closeCMD()})
+        }
+    }
+
+    fun currentSwitch(): String{
+        return shootingState.name
     }
 }

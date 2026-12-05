@@ -1,10 +1,10 @@
 package org.firstinspires.ftc.teamcode
 
 import com.qualcomm.robotcore.hardware.HardwareMap
+import com.seattlesolvers.solverslib.command.SequentialCommandGroup
 import com.seattlesolvers.solverslib.gamepad.GamepadEx
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.firstinspires.ftc.teamcode.subsystems.hood.Hood
-import org.firstinspires.ftc.teamcode.subsystems.states.ShootingState
 import org.firstinspires.ftc.teamcode.subsystems.superstructure.Superstructure
 import org.firstinspires.ftc.teamcode.subsystems.tankDrive.TankDrive
 import org.firstinspires.ftc.teamcode.subsystems.tankDrive.TankDriveConstants
@@ -19,6 +19,8 @@ import org.firstinspires.ftc.teamcode.utils.extensions.onFalse
 import org.firstinspires.ftc.teamcode.utils.extensions.onTrue
 import org.firstinspires.ftc.teamcode.utils.extensions.rightTrigger
 import org.firstinspires.ftc.teamcode.utils.extensions.start
+import org.firstinspires.ftc.teamcode.utils.extensions.whileTrue
+import org.firstinspires.ftc.teamcode.utils.extensions.x
 
 class Robot(
     private val alliance: Alliance,
@@ -39,6 +41,7 @@ class Robot(
     override fun subsystemInitialization() {
         chassis = TankDrive(hardwareMap, controller)
         superstructure = Superstructure(hardwareMap, telemetry)
+        hood = Hood(hardwareMap)
     }
 
     /* Initialize your teleop controller commands here */
@@ -58,10 +61,16 @@ class Robot(
             .onFalse(superstructure.turnOffIntakeCMD())
 
         controller.a()
-            .onTrue(superstructure.adjustHoodCMD(ShootingState))
+            .onTrue(superstructure.adjustHoodCMD(superstructure.shootingState))
 
         controller.b()
-            .onTrue(superstructure.setHoodZeroCMD())
+            .onTrue(SequentialCommandGroup(
+                superstructure.setHoodZeroCMD(),
+                superstructure.setArmZeroCMD()
+            ))
+
+        controller.x()
+            .onTrue(superstructure.toggleArmCMD())
 
     }
 
@@ -75,6 +84,7 @@ class Robot(
     override fun printTelemetry() {
         telemetry.addData("leftY", controller.leftY * TankDriveConstants.Control.FORWARD_MULTIPLIER)
         telemetry.addData("rightX", controller.rightX * TankDriveConstants.Control.TURN_MULTIPLIER)
-        telemetry.addData("servoAngle", hood.currentHoodAngle)
+        telemetry.addData("servoAngle", hood.currentHoodAngle())
+        telemetry.addData("switch", superstructure.currentSwitch())
     }
 }

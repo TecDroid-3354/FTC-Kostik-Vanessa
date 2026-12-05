@@ -12,10 +12,9 @@ class Hood(hardwareMap: HardwareMap) {
 
     private val servo: ServoEx = ServoEx(
         hardwareMap,
-        HoodConstants.Identification.hoodId,10.0,20.0
+        HoodConstants.Identification.hoodId,0.0,30.0
     )
     private var setAngle = Angle.fromDegrees(0.0)
-    var currentHoodAngle = setAngle
     init {
         servo
             .setInverted(HoodConstants.Configuration.isInverted)
@@ -24,6 +23,9 @@ class Hood(hardwareMap: HardwareMap) {
 
     fun angleZero() {
         servo.set(0.0)
+    }
+    fun currentHoodAngle(): Double {
+        return servo.rawPosition
     }
 
     fun hoodAngle(switch: ShootingStates){
