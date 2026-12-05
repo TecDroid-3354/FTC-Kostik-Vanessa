@@ -6,6 +6,7 @@ import com.seattlesolvers.solverslib.hardware.motors.Motor
 import org.firstinspires.ftc.teamcode.utils.AngularVelocity
 
 import org.firstinspires.ftc.teamcode.utils.configurations.OpMotorExConfiguration
+import org.firstinspires.ftc.teamcode.utils.configurations.controlModeConfigurations.PercentageModeConfiguration
 import org.firstinspires.ftc.teamcode.utils.configurations.genericConfigurations.GenericMotorConfiguration
 import org.firstinspires.ftc.teamcode.utils.configurations.controlModeConfigurations.VelocityModeConfiguration
 
@@ -25,15 +26,9 @@ object IntakeConstants {
             .withZeroPowerBehavior(zeroPowerBehavior)
             .withGearRatio(gearRatio)
 
-        private val PID = PIDCoefficients( 2.0,0.0,0.5)
-        // maxrpm is 6000
-        private val maxRPM = 5000.0
-        val feedforward = SimpleMotorFeedforward(0.5,0.0)
-        val controlConf = VelocityModeConfiguration()
-            .withVelocityCoefficients(PID)
-            .withFeedforwardCoefficients(feedforward)
+        val controlConf = PercentageModeConfiguration()
+            .withMaxPower(1.0)
 
         val config = OpMotorExConfiguration(genericMotorConfiguration =  genericConf, controlConf)
-        val targetRPM = AngularVelocity.fromRpm(maxRPM)
     }
 }

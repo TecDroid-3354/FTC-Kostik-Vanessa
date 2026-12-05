@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.utils.AngularVelocity
 import org.firstinspires.ftc.teamcode.utils.Distance
 import org.firstinspires.ftc.teamcode.utils.LinearVelocity
 import org.firstinspires.ftc.teamcode.utils.configurations.OpMotorExConfiguration
+import org.firstinspires.ftc.teamcode.utils.configurations.controlModeConfigurations.PercentageModeConfiguration
 import org.firstinspires.ftc.teamcode.utils.configurations.controlModeConfigurations.VelocityModeConfiguration
 import org.firstinspires.ftc.teamcode.utils.configurations.genericConfigurations.GenericMotorConfiguration
 
@@ -26,28 +27,23 @@ object TankDriveConstants {
         private val leftMotorInverted = false
         private val gearRatio = 1.0/1.0
         private val zeroPowerBehavior = Motor.ZeroPowerBehavior.FLOAT
-        private val rightPID = PIDCoefficients(2.0,0.0,0.0)
-        private val rightFeedforward = SimpleMotorFeedforward(2.0,0.0)
-        private val leftPID = PIDCoefficients(2.0,0.0,0.0)
-        private val leftFeedforward = SimpleMotorFeedforward(2.0,0.0)
+
 
         private val rightMotorConfiguration = GenericMotorConfiguration()
             .withInverted(rightMotorInverted)
             .withGearRatio(gearRatio)
             .withZeroPowerBehavior(zeroPowerBehavior)
 
-        private val rightControlConfiguration = VelocityModeConfiguration()
-            .withVelocityCoefficients(rightPID)
-            .withFeedforwardCoefficients(rightFeedforward)
+        private val rightControlConfiguration = PercentageModeConfiguration()
+            .withMaxPower(1.0)
 
         private val leftMotorConfiguration = GenericMotorConfiguration()
             .withInverted(leftMotorInverted)
             .withGearRatio(gearRatio)
             .withZeroPowerBehavior(zeroPowerBehavior)
 
-        private val leftControlConfiguration = VelocityModeConfiguration()
-            .withVelocityCoefficients(leftPID)
-            .withFeedforwardCoefficients(leftFeedforward)
+        private val leftControlConfiguration = PercentageModeConfiguration()
+            .withMaxPower(1.0)
 
         val rightConfiguration = OpMotorExConfiguration(
             rightMotorConfiguration,
@@ -60,9 +56,7 @@ object TankDriveConstants {
     }
 
     object Control {
-        const val FORWARD_MULTIPLIER = 7.0
-        const val TURN_MULTIPLIER = -7.0
-        val threshold = 0.1
-        val maxVelocity = AngularVelocity.fromRpm(400.0)
+        const val FORWARD_MULTIPLIER = 3.5
+        const val TURN_MULTIPLIER = -12.0
     }
 }

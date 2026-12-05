@@ -1,10 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems.intake
 
 import com.qualcomm.robotcore.hardware.HardwareMap
-import com.seattlesolvers.solverslib.command.Command
-import com.seattlesolvers.solverslib.command.InstantCommand
 import org.firstinspires.ftc.robotcore.external.Telemetry
-import org.firstinspires.ftc.teamcode.utils.AngularVelocity
 import org.firstinspires.ftc.teamcode.utils.devices.OpMotorEx
 
 class Intake(hardwareMap: HardwareMap, val telemetry: Telemetry) {
@@ -20,19 +17,13 @@ class Intake(hardwareMap: HardwareMap, val telemetry: Telemetry) {
     }
 
     fun turnOnIntake(){
-        motor.setVelocity(IntakeConstants.Configuration.targetRPM)
-        telemetry.addData("currentRPM", motor.getVelocity())
-    }
+        motor.setPower(1.0) }
 
+    fun turnOuttake(){
+        motor.setPower(-1.0)
+    }
     fun turnOffIntake(){
-        motor.setVelocity(AngularVelocity.fromRpm(0.0))
+        motor.setPower(0.0)
     }
 
-    fun turnOnIntakeCMD() : Command {
-        return InstantCommand({ turnOnIntake() })
-    }
-
-    fun turnOffIntakeCMD() : Command{
-        return InstantCommand({ turnOffIntake() })
-    }
 }

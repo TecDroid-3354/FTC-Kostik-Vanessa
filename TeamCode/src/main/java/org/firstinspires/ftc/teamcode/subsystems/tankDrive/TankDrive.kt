@@ -31,8 +31,8 @@ class TankDrive(hardwareMap: HardwareMap, val controller: GamepadEx): SubsystemB
         val forward = (controller.rightX * TankDriveConstants.Control.FORWARD_MULTIPLIER)
         val turn = (controller.leftY * TankDriveConstants.Control.TURN_MULTIPLIER)
 
-        leftMotor.setVelocity(TankDriveConstants.Control.maxVelocity * (forward + turn))
-        rightMotor.setVelocity(TankDriveConstants.Control.maxVelocity * (forward - turn))
+        leftMotor.setPower(forward + turn)
+        rightMotor.setPower (forward - turn)
 
     }
 

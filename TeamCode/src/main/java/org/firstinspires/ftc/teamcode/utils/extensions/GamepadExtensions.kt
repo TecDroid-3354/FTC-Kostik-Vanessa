@@ -28,6 +28,6 @@ fun GamepadEx.leftTrigger(threshold: Double)        : Trigger { return Trigger{ 
 fun GamepadButton.onTrue    (command: Command): GamepadButton  { this.whenPressed              (command); return this   }
 fun GamepadButton.whileTrue (command: Command): GamepadButton  { this.whileActiveContinuous    (command); return this   }
 fun GamepadButton.onFalse   (command: Command): GamepadButton  { this.whenInactive             (command); return this   }
-fun Trigger.onTrue          (command: () -> Unit): Trigger        { this.whenActive               (command); return this   }
+fun Trigger.onTrue          (command: Command): Trigger        { this.whenActive               (command); return this   }
 fun Trigger.whileTrue       (command: Command): Trigger        { this.whileActiveContinuous    (command); return this   }
-fun Trigger.onFalse         (command: () -> Unit): Trigger        { this.whenInactive             (command); return this   }
+fun Trigger.onFalse         (command: Command): Trigger        { this.whenInactive             (command); return this   }
