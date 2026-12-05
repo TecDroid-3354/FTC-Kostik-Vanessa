@@ -17,8 +17,8 @@ class TankDrive(hardwareMap: HardwareMap, val controller: GamepadEx): SubsystemB
     lateinit var leftMotor: OpMotorEx
 
     init {
-        rightMotor = OpMotorEx(hardwareMap, TankDriveConstants.Identification.rightMotorId)
-        leftMotor = OpMotorEx(hardwareMap, TankDriveConstants.Identification.leftMotorId)
+        rightMotor = OpMotorEx(hardwareMap, TankDriveConstants.Identification.RIGHT_MOTOR_ID)
+        leftMotor = OpMotorEx(hardwareMap, TankDriveConstants.Identification.LEFT_MOTOR_ID)
         configureMotor()
     }
 

@@ -17,7 +17,7 @@ class Shooter(hardwareMap: HardwareMap) : SubsystemBase() {
     }
 
     override fun periodic() {
-        if (targetVelocity.rotPerSec == 0.0) {
+        if (targetVelocity.rps == 0.0) {
             motor.stopMotor()
         } else {
             motor.setVelocity(targetVelocity)

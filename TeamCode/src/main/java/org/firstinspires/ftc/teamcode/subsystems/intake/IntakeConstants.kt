@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems.intake
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 
 import org.firstinspires.ftc.teamcode.utils.configurations.OpMotorExConfiguration
-import org.firstinspires.ftc.teamcode.utils.configurations.controlModeConfigurations.PercentageModeConfiguration
+import org.firstinspires.ftc.teamcode.utils.configurations.motorControlModeConfiguration.MotorPercentageModeConfiguration
 import org.firstinspires.ftc.teamcode.utils.configurations.genericConfigurations.GenericMotorConfiguration
 
 object IntakeConstants {
@@ -22,7 +22,7 @@ object IntakeConstants {
             .withZeroPowerBehavior(zeroPowerBehavior)
             .withGearRatio(gearRatio)
 
-        val controlConf = PercentageModeConfiguration()
+        val controlConf = MotorPercentageModeConfiguration()
             .withMaxPower(1.0)
 
         val config = OpMotorExConfiguration(genericMotorConfiguration =  genericConf, controlConf)
