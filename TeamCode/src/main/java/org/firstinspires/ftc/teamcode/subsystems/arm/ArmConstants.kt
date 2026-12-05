@@ -14,7 +14,7 @@ object ArmConstants {
     }
 
     object Positions {
-        val closed = Angle.fromDegrees(118.5)
-        val open = Angle.fromDegrees(-20.0)
+        val closed = Angle.fromDegrees(180.0)
+        val open = Angle.fromDegrees(0.0)
     }
 }

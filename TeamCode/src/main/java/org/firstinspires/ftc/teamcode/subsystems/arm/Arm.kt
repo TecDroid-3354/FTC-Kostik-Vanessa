@@ -17,7 +17,7 @@ class Arm(hardwareMap: HardwareMap) {
         hardwareMap,
         ArmConstants.Identification.armRightId,
         0.0,
-        180.0
+        181.0
     )
 
     private var isOpen = false
