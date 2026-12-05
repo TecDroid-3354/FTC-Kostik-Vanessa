@@ -1,12 +1,20 @@
 package org.firstinspires.ftc.teamcode.subsystems.pedroDrive
 
 import com.bylazar.configurables.annotations.Configurable
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot
 import org.firstinspires.ftc.teamcode.subsystems.tankDrive.TankDriveConstants
 
 object PedroDriveConstants {
 
     object Identification {
-        const val PINPOINT_ID = "pinpoint"
+        const val IMU_ID = "imu"
+    }
+
+    object Configuration {
+        val HUB_ORIENTATION = RevHubOrientationOnRobot(
+            RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
+            RevHubOrientationOnRobot.UsbFacingDirection.UP
+        )
     }
 
     object PhysicalCharacteristics {
