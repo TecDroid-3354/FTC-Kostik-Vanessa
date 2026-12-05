@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.PIDCoefficients
 import com.seattlesolvers.solverslib.controller.wpilibcontroller.SimpleMotorFeedforward
 import com.seattlesolvers.solverslib.hardware.motors.Motor
 import org.firstinspires.ftc.teamcode.utils.configurations.OpMotorExConfiguration
-import org.firstinspires.ftc.teamcode.utils.configurations.controlModeConfigurations.VelocityModeConfiguration
+import org.firstinspires.ftc.teamcode.utils.configurations.motorControlModeConfiguration.MotorVelocityModeConfiguration
 import org.firstinspires.ftc.teamcode.utils.configurations.genericConfigurations.GenericMotorConfiguration
 
 object ShooterConstants {
@@ -44,8 +44,8 @@ object ShooterConstants {
             .withTicksPerRev(PhysicalCharacteristics.COUNTS_PER_REV)
             .withZeroPowerBehavior(zeroPowerBehavior)
 
-        val modeConfiguration: VelocityModeConfiguration
-            get() = VelocityModeConfiguration()
+        val modeConfiguration: MotorVelocityModeConfiguration
+            get() = MotorVelocityModeConfiguration()
                 .withVelocityCoefficients(Tunables.velocityCoefficients)
                 .withFeedforwardCoefficients(Tunables.feedforward)
 

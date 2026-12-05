@@ -1,26 +1,35 @@
 package org.firstinspires.ftc.teamcode.subsystems.tankDrive
 
 import com.bylazar.configurables.annotations.Configurable
-import com.qualcomm.robotcore.hardware.PIDCoefficients
-import com.qualcomm.robotcore.hardware.PIDFCoefficients
-import com.seattlesolvers.solverslib.controller.wpilibcontroller.SimpleMotorFeedforward
 import com.seattlesolvers.solverslib.hardware.motors.Motor
-import com.seattlesolvers.solverslib.trajectory.TrajectoryConfig
-import org.firstinspires.ftc.teamcode.utils.AngularVelocity
 import org.firstinspires.ftc.teamcode.utils.Distance
-import org.firstinspires.ftc.teamcode.utils.LinearVelocity
 import org.firstinspires.ftc.teamcode.utils.configurations.OpMotorExConfiguration
-import org.firstinspires.ftc.teamcode.utils.configurations.controlModeConfigurations.PercentageModeConfiguration
-import org.firstinspires.ftc.teamcode.utils.configurations.controlModeConfigurations.VelocityModeConfiguration
 import org.firstinspires.ftc.teamcode.utils.configurations.genericConfigurations.GenericMotorConfiguration
+import org.firstinspires.ftc.teamcode.utils.configurations.motorControlModeConfiguration.MotorPercentageModeConfiguration
 
 object TankDriveConstants {
 
     object Identification {
-        const val rightMotorId = "rightMotor"
-        const val leftMotorId = "leftMotor"
+        const val RIGHT_MOTOR_ID = "rightMotor"
+        const val LEFT_MOTOR_ID = "leftMotor"
     }
 
+    object PhysicalCharacteristics {
+        const val GEAR_RATIO = 1.0
+        const val COUNTS_PER_REV = 28.0
+        val WHEEL_RADIUS = Distance.fromInches(0.0)
+    }
+
+    // Usado por PedroDrive (autónomo)
+    @Configurable
+    object Tunables {
+        @JvmField
+        var leftMotorInverted = true
+        @JvmField
+        var rightMotorInverted = false
+    }
+
+    // Usado por TankDrive (TeleOp)
     object Configuration{
 
         private val rightMotorInverted = false
@@ -34,7 +43,7 @@ object TankDriveConstants {
             .withGearRatio(gearRatio)
             .withZeroPowerBehavior(zeroPowerBehavior)
 
-        private val rightControlConfiguration = PercentageModeConfiguration()
+        private val rightControlConfiguration = MotorPercentageModeConfiguration()
             .withMaxPower(1.0)
 
         private val leftMotorConfiguration = GenericMotorConfiguration()
@@ -42,7 +51,7 @@ object TankDriveConstants {
             .withGearRatio(gearRatio)
             .withZeroPowerBehavior(zeroPowerBehavior)
 
-        private val leftControlConfiguration = PercentageModeConfiguration()
+        private val leftControlConfiguration = MotorPercentageModeConfiguration()
             .withMaxPower(1.0)
 
         val rightConfiguration = OpMotorExConfiguration(

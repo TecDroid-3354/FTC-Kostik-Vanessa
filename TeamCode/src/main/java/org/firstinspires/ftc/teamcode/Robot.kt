@@ -1,17 +1,20 @@
 package org.firstinspires.ftc.teamcode
 
+import com.pedropathing.math.Pose
+import com.pedropathing.paths.Path
 import com.qualcomm.robotcore.hardware.HardwareMap
-import com.seattlesolvers.solverslib.command.InstantCommand
+import com.seattlesolvers.solverslib.command.Command
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup
-import com.seattlesolvers.solverslib.command.WaitCommand
 import com.seattlesolvers.solverslib.gamepad.GamepadEx
 import org.firstinspires.ftc.robotcore.external.Telemetry
+import org.firstinspires.ftc.teamcode.subsystems.pedroDrive.PedroDrive
 import org.firstinspires.ftc.teamcode.subsystems.states.ShootingStates
 import org.firstinspires.ftc.teamcode.subsystems.superstructure.Superstructure
 import org.firstinspires.ftc.teamcode.subsystems.tankDrive.TankDrive
 import org.firstinspires.ftc.teamcode.subsystems.tankDrive.TankDriveConstants
 import org.firstinspires.ftc.teamcode.utils.Alliance
 import org.firstinspires.ftc.teamcode.utils.TecDroidRobot
+import org.firstinspires.ftc.teamcode.utils.autonomous.PoseTracker
 import org.firstinspires.ftc.teamcode.utils.extensions.b
 import org.firstinspires.ftc.teamcode.utils.extensions.dpadDown
 import org.firstinspires.ftc.teamcode.utils.extensions.dpadRight
@@ -33,6 +36,7 @@ class Robot(
 
     /* Subsystems */
     lateinit var chassis: TankDrive
+    lateinit var pedroDrive: PedroDrive
     lateinit var superstructure: Superstructure
 
     init {
@@ -40,12 +44,14 @@ class Robot(
     }
 
     override fun subsystemInitialization() {
-        chassis = TankDrive(hardwareMap, controller)
         superstructure = Superstructure(hardwareMap, telemetry)
     }
 
+    override fun initLoop() {}
+
     override fun initTeleOp() {
         // --- Chasis ---
+        chassis = TankDrive(hardwareMap, controller)
         chassis.defaultCommand = chassis.driveCMD()
 
         // --- Intake (totalmente independiente) ---
@@ -91,20 +97,14 @@ class Robot(
             .onTrue(superstructure.adjustHoodCMD(ShootingStates.LONG))
     }
 
-    override fun initAuto() {
-        val driveTimeMs = 2000L
-        val driveCmd = chassis.driveCMD()
-
-        val driveForTwoSecondsAuto = SequentialCommandGroup(
-            InstantCommand({ driveCmd.schedule() }, chassis),
-            WaitCommand(driveTimeMs),
-            InstantCommand({ driveCmd.cancel() }, chassis)
-        )
-
-        driveForTwoSecondsAuto.schedule()
+    override fun initAuto(startingPose: Pose) {
+        pedroDrive = PedroDrive(hardwareMap)
+        pedroDrive.setPose(startingPose)
     }
 
-    override fun onEnd() {}
+    override fun onEnd() {
+        if (::pedroDrive.isInitialized) PoseTracker.lastPose = pedroDrive.pose()
+    }
 
     override fun printTelemetry() {
         telemetry.addData("leftY", controller.leftY * TankDriveConstants.Control.FORWARD_MULTIPLIER)
@@ -113,5 +113,15 @@ class Robot(
         telemetry.addData("armTargetAngle", superstructure.arm.currentArmAngle())
         telemetry.addData("switch", superstructure.currentSwitch())
         telemetry.addData("RPM", superstructure.shooterRPM())
+
+        if (::pedroDrive.isInitialized) {
+            val pose = pedroDrive.pose()
+            pTelemetry.addData("x", pose.x())
+            pTelemetry.addData("y", pose.y())
+            pTelemetry.addData("heading", Math.toDegrees(pose.heading()))
+        }
     }
+
+    override fun followPathCMD(path: Path, holdEnd: Boolean, maxPower: Double): Command =
+        pedroDrive.followPathCMD(path, holdEnd, maxPower)
 }
